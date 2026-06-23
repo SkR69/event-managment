@@ -1,0 +1,75 @@
+<footer style="background:#080C14;border-top:1px solid #1F2D45;" class="text-white pt-5 pb-4">
+  <div class="container">
+    <div class="row gy-4">
+
+      <div class="col-lg-4">
+        <div class="d-flex align-items-center gap-2 mb-3">
+          <div style="width:36px;height:36px;background:#FF6B2B;border-radius:8px;display:flex;align-items:center;justify-content:center;">
+            <i class="bi bi-trophy-fill text-white"></i>
+          </div>
+          <span class="fw-bold fs-5" style="letter-spacing:-0.3px;">EventCo</span>
+        </div>
+        <p style="color:#6B7280;font-size:0.875rem;line-height:1.75;">
+          Bengaluru's trusted partner for corporate events, school programs, sports infrastructure construction, and equipment supply across South India.
+        </p>
+        <div class="d-flex gap-3 mt-3">
+          @for (social of socials; track social.icon) {
+            <a href="#" [title]="social.label" style="color:#4B5563;font-size:1.1rem;transition:color 0.2s;"
+               onmouseenter="this.style.color='#FF6B2B'" onmouseleave="this.style.color='#4B5563'">
+              <i class="bi {{ social.icon }}"></i>
+            </a>
+          }
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-2">
+        <h6 class="fw-bold mb-3" style="color:#9CA3AF;font-size:0.78rem;letter-spacing:1px;text-transform:uppercase;">Events</h6>
+        <ul class="list-unstyled" style="font-size:0.85rem;">
+          <li class="mb-2"><a routerLink="/events/corporate-events" class="footer-link">Corporate Events</a></li>
+          <li class="mb-2"><a routerLink="/events/school-events" class="footer-link">School Events</a></li>
+        </ul>
+        <h6 class="fw-bold mb-3 mt-4" style="color:#9CA3AF;font-size:0.78rem;letter-spacing:1px;text-transform:uppercase;">Products</h6>
+        <ul class="list-unstyled" style="font-size:0.85rem;">
+          <li class="mb-2"><a routerLink="/products/school-uniforms" class="footer-link">School Uniforms</a></li>
+          <li class="mb-2"><a routerLink="/products/sports-apparel" class="footer-link">Sports Apparel</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-lg-3">
+        <h6 class="fw-bold mb-3" style="color:#9CA3AF;font-size:0.78rem;letter-spacing:1px;text-transform:uppercase;">Sports Infrastructure</h6>
+        <ul class="list-unstyled" style="font-size:0.85rem;">
+          <li class="mb-2"><a routerLink="/sports/artificial-turf" class="footer-link">Artificial Turf</a></li>
+          <li class="mb-2"><a routerLink="/sports/epdm-rubber-flooring" class="footer-link">EPDM Rubber Flooring</a></li>
+          <li class="mb-2"><a routerLink="/sports/basketball-post" class="footer-link">Basketball Post</a></li>
+          <li class="mb-2"><a routerLink="/sports/badminton-poles" class="footer-link">Badminton Poles</a></li>
+          <li class="mb-2"><a routerLink="/sports/cricket-training-pitch" class="footer-link">Cricket Training Pitch</a></li>
+          <li class="mb-2"><a routerLink="/sports/football-goal-post" class="footer-link">Football Goal Post</a></li>
+          <li class="mb-2"><a routerLink="/sports/flooring-services" class="footer-link">Flooring Services</a></li>
+        </ul>
+      </div>
+
+      <div class="col-lg-3">
+        <h6 class="fw-bold mb-3" style="color:#9CA3AF;font-size:0.78rem;letter-spacing:1px;text-transform:uppercase;">Contact</h6>
+        <ul class="list-unstyled" style="font-size:0.85rem;">
+          <li class="mb-2 d-flex align-items-center gap-2" style="color:#6B7280;"><i class="bi bi-telephone" style="color:#FF6B2B;"></i>+91 98765 43210</li>
+          <li class="mb-2 d-flex align-items-center gap-2" style="color:#6B7280;"><i class="bi bi-whatsapp" style="color:#FF6B2B;"></i>+91 98765 43210</li>
+          <li class="mb-2 d-flex align-items-center gap-2" style="color:#6B7280;"><i class="bi bi-envelope" style="color:#FF6B2B;"></i>info&#64;eventco.com</li>
+          <li class="mb-2 d-flex align-items-center gap-2" style="color:#6B7280;"><i class="bi bi-geo-alt" style="color:#FF6B2B;"></i>Bengaluru, Karnataka</li>
+        </ul>
+        <a routerLink="/enquiry" class="btn-orange mt-3 d-inline-flex" style="font-size:0.875rem;padding:9px 20px;">
+          Send Enquiry <i class="bi bi-arrow-up-right ms-1"></i>
+        </a>
+      </div>
+
+    </div>
+
+    <hr style="border-color:#1F2D45;margin-top:2.5rem;">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+      <p class="mb-0" style="color:#4B5563;font-size:0.8rem;">&copy; {{ currentYear }} EventCo. All rights reserved.</p>
+      <div class="d-flex gap-3">
+        <a href="#" style="color:#4B5563;font-size:0.8rem;" class="text-decoration-none">Privacy Policy</a>
+        <a href="#" style="color:#4B5563;font-size:0.8rem;" class="text-decoration-none">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>

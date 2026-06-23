@@ -1,0 +1,155 @@
+<!-- PAGE HERO -->
+<section class="page-hero-section">
+  <div class="container" style="position:relative;z-index:2;">
+    <span class="ph-eyebrow">Sports Infrastructure</span>
+    <div class="d-flex align-items-center gap-3 mb-3">
+      <span style="font-size:2.5rem;">{{ detail.emoji }}</span>
+      <h1 class="mb-0">{{ detail.title }}</h1>
+    </div>
+    <p>{{ detail.heroSubtitle }}</p>
+    <div class="d-flex gap-3 flex-wrap mt-4">
+      <a routerLink="/enquiry" class="btn-orange">
+        Get a Quote <i class="bi bi-arrow-up-right"></i>
+      </a>
+      <a routerLink="/sports" class="btn-dark-outline">
+        ← All Products
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- OVERVIEW + GALLERY -->
+<section class="section">
+  <div class="container">
+    <div class="row g-5 align-items-start">
+
+      <!-- Left: content -->
+      <div class="col-lg-6">
+        <span class="eyebrow">Overview</span>
+        <h2 class="section-heading mb-3">{{ detail.title }}</h2>
+        <p style="color:#6B7280;line-height:1.85;margin-bottom:2rem;">{{ detail.overview }}</p>
+
+        <!-- Variants -->
+        <h3 style="font-size:1rem;font-weight:800;color:#111827;margin-bottom:1rem;">
+          Available Variants
+        </h3>
+        <div class="d-flex flex-wrap gap-2 mb-4">
+          @for (v of detail.variants; track v) {
+            <span class="variant-badge">
+              <i class="bi bi-check-circle-fill"></i> {{ v }}
+            </span>
+          }
+        </div>
+
+        <!-- Key features -->
+        <h3 style="font-size:1rem;font-weight:800;color:#111827;margin-bottom:1rem;">
+          Key Features
+        </h3>
+        <div class="row g-2 mb-4">
+          @for (f of detail.features; track f) {
+            <div class="col-12">
+              <div class="feature-item">
+                <div class="fi-icon"><i class="bi bi-check-lg"></i></div>
+                <span class="fi-text">{{ f }}</span>
+              </div>
+            </div>
+          }
+        </div>
+
+        <!-- Quick enquiry prompt -->
+        <div class="p-4 rounded-3" style="background:#FFF7F4;border:1px solid rgba(255,107,43,0.2);">
+          <div style="font-size:0.875rem;font-weight:700;color:#111827;margin-bottom:0.35rem;">
+            Interested in {{ detail.title }}?
+          </div>
+          <p style="font-size:0.8rem;color:#6B7280;margin-bottom:1rem;">
+            Get a free site visit and quote within 48 hours.
+          </p>
+          <a routerLink="/enquiry" class="btn-orange btn-sm">
+            Send Enquiry <i class="bi bi-arrow-up-right"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: photo gallery -->
+      <div class="col-lg-6">
+        <div class="img-ph rounded-3 mb-3" style="height:300px;">
+          <i class="bi bi-camera fs-1"></i>
+          <span>Main {{ detail.title }} photo</span>
+        </div>
+        <div class="row g-2">
+          @for (i of [1,2,3,4]; track i) {
+            <div class="col-6">
+              <div class="img-ph rounded-3" style="height:130px;">
+                <i class="bi bi-image"></i>
+                <span>Photo {{ i }}</span>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS STEPS -->
+<section class="section section-light">
+  <div class="container">
+    <div class="text-center mx-auto mb-5" style="max-width:560px;">
+      <span class="eyebrow">Our Process</span>
+      <h2 class="section-heading">From Consultation to Handover</h2>
+      <p class="section-sub mx-auto" style="text-align:center;">A transparent, step-by-step workflow from first conversation to final delivery.</p>
+    </div>
+    <div class="row g-4 justify-content-center">
+      @for (step of detail.process; track step.step) {
+        <div class="col-6 col-md-4 col-lg-3">
+          <div class="process-step">
+            <div class="ps-num">{{ step.step }}</div>
+            <div class="ps-title">{{ step.title }}</div>
+            <div class="ps-desc">{{ step.description }}</div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- RELATED PRODUCTS -->
+<section class="section section-dark">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end mb-5">
+      <div>
+        <span class="eyebrow">Explore More</span>
+        <h2 class="section-heading section-heading-dm mb-0">Other Sports Products</h2>
+      </div>
+      <a routerLink="/sports" class="btn-orange">All Products</a>
+    </div>
+    <div class="row g-3">
+      @for (p of relatedProducts; track p.id) {
+        <div class="col-6 col-md-3">
+          <a [routerLink]="['/sports', p.slug]" class="product-card" style="background:#1C2333;border-color:#2D3748;">
+            <span class="pc-emoji">{{ p.emoji }}</span>
+            <div class="pc-title" style="color:#F9FAFB;">{{ p.title }}</div>
+            <div class="pc-desc" style="color:#6B7280;">{{ p.shortDescription }}</div>
+            <span class="pc-link">View details <i class="bi bi-arrow-right"></i></span>
+          </a>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container text-center" style="position:relative;z-index:2;">
+    <span class="eyebrow d-block mb-3">Get Started</span>
+    <h2 class="mb-3">Interested in <span style="color:#FF6B2B;">{{ detail.title }}?</span></h2>
+    <p class="mb-4" style="color:#9CA3AF;max-width:440px;margin-left:auto;margin-right:auto;">
+      Free site visit and transparent quote within 48 hours. No obligation.
+    </p>
+    <div class="d-flex gap-3 justify-content-center flex-wrap">
+      <a routerLink="/enquiry" class="btn-orange btn-lg">Send Enquiry <i class="bi bi-arrow-up-right"></i></a>
+      <a routerLink="/contact" class="btn-dark-outline btn-lg">Contact Us</a>
+    </div>
+  </div>
+</section>

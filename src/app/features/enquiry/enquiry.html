@@ -1,0 +1,91 @@
+<section class="page-hero-section">
+  <div class="container" style="position:relative;z-index:2;">
+    <span class="ph-eyebrow">Free Consultation</span>
+    <h1>Send an Enquiry</h1>
+    <p>Tell us about your project — we'll respond with a free quote within 24 hours.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="row g-5 justify-content-center">
+      <div class="col-lg-7">
+        @if (success) {
+          <div class="text-center py-5">
+            <div style="width:80px;height:80px;background:rgba(16,185,129,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;">
+              <i class="bi bi-check-lg" style="color:#10B981;font-size:2rem;"></i>
+            </div>
+            <h3 class="fw-bold mb-2">Enquiry Received!</h3>
+            <p style="color:#6B7280;">Our team will contact you within 24 hours.</p>
+            <a routerLink="/" class="btn-orange mt-3">Back to Home</a>
+          </div>
+        } @else {
+          <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Name *</label>
+                <input type="text" class="form-control" formControlName="name" [class.is-invalid]="submitted && f['name'].invalid" placeholder="Your full name">
+                @if (submitted && f['name'].invalid) { <div class="invalid-feedback">Please enter your name.</div> }
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Company / School</label>
+                <input type="text" class="form-control" formControlName="organization" placeholder="Organization name">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Phone *</label>
+                <input type="tel" class="form-control" formControlName="phone" [class.is-invalid]="submitted && f['phone'].invalid" placeholder="+91 98765 43210">
+                @if (submitted && f['phone'].invalid) { <div class="invalid-feedback">Enter a valid number.</div> }
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Email *</label>
+                <input type="email" class="form-control" formControlName="email" [class.is-invalid]="submitted && f['email'].invalid" placeholder="you@company.com">
+                @if (submitted && f['email'].invalid) { <div class="invalid-feedback">Enter a valid email.</div> }
+              </div>
+              <div class="col-12">
+                <label class="form-label">Service Required *</label>
+                <select class="form-select" formControlName="serviceRequired" [class.is-invalid]="submitted && f['serviceRequired'].invalid">
+                  <option value="" disabled selected>Select a service</option>
+                  @for (opt of serviceOptions; track opt) { <option [value]="opt">{{ opt }}</option> }
+                </select>
+                @if (submitted && f['serviceRequired'].invalid) { <div class="invalid-feedback">Please select a service.</div> }
+              </div>
+              <div class="col-12">
+                <label class="form-label">Message *</label>
+                <textarea class="form-control" rows="5" formControlName="message" [class.is-invalid]="submitted && f['message'].invalid"
+                  placeholder="Describe your requirement — location, size, timeline, budget..."></textarea>
+                @if (submitted && f['message'].invalid) { <div class="invalid-feedback">Minimum 10 characters.</div> }
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn-orange btn-lg w-100" [disabled]="submitting">
+                  @if (submitting) { <span class="spinner-border spinner-border-sm me-2"></span> }
+                  Send Enquiry <i class="bi bi-arrow-up-right"></i>
+                </button>
+              </div>
+            </div>
+          </form>
+        }
+      </div>
+      <div class="col-lg-4">
+        <div class="p-4 rounded-3 h-100" style="background:#F9FAFB;border:1px solid #E5E7EB;">
+          <h4 class="fw-bold mb-4" style="color:#111827;">Why Enquire With Us?</h4>
+          @for (item of benefits; track item) {
+            <div class="d-flex align-items-start gap-3 mb-3">
+              <div style="width:28px;height:28px;background:rgba(255,107,43,0.1);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <i class="bi bi-check-lg" style="color:#FF6B2B;font-size:0.8rem;"></i>
+              </div>
+              <span style="color:#374151;font-size:0.875rem;padding-top:3px;">{{ item }}</span>
+            </div>
+          }
+          <hr style="border-color:#E5E7EB;margin:1.5rem 0;">
+          <div class="d-flex flex-column gap-3">
+            @for (item of contactItems; track item.label) {
+              <div class="d-flex gap-2 align-items-center">
+                <i class="bi {{ item.icon }}" style="color:#FF6B2B;width:16px;"></i>
+                <span style="color:#6B7280;font-size:0.85rem;">{{ item.value }}</span>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

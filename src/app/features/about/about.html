@@ -1,0 +1,76 @@
+<section class="page-hero-section">
+  <div class="container" style="position:relative;z-index:2;">
+    <span class="ph-eyebrow">About Us</span>
+    <h1>Built on Delivery,<br>Trust &amp; Craft</h1>
+    <p>The team behind your next event and world-class sports facility.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6">
+        <span class="eyebrow">Our Story</span>
+        <h2 class="section-heading">From Events to Sports Infrastructure</h2>
+        <p style="color:#6B7280;line-height:1.85;margin-bottom:1.25rem;">
+          We started as an events company with a simple belief: every celebration deserves professional attention to detail. Over the years, that belief expanded into sports infrastructure — building and supplying the facilities where students, athletes, and communities come together.
+        </p>
+        <p style="color:#6B7280;line-height:1.85;">
+          Today we serve schools, corporates, sports academies, and government institutions across South India — managing events that create memories, and building sports facilities that last decades.
+        </p>
+        <div class="row g-3 mt-4">
+          @for (stat of quickStats; track stat.label) {
+            <div class="col-6">
+              <div class="p-3 rounded-3" style="background:#F9FAFB;border:1px solid #E5E7EB;">
+                <div style="font-size:1.6rem;font-weight:900;color:#FF6B2B;">{{ stat.value }}</div>
+                <div style="font-size:0.78rem;font-weight:600;color:#9CA3AF;text-transform:uppercase;letter-spacing:0.5px;">{{ stat.label }}</div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="img-ph rounded-3" style="height:400px;"><i class="bi bi-people fs-1"></i><span>Team photo</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:#0B0F19;border-top:1px solid #1F2D45;border-bottom:1px solid #1F2D45;">
+  <div class="container text-center" style="max-width:680px;">
+    <span class="eyebrow d-block mb-3">Our Mission</span>
+    <h2 style="color:#fff;font-weight:900;font-size:clamp(1.5rem,3vw,2rem);line-height:1.3;letter-spacing:-0.4px;">
+      To be the most trusted partner for organizations seeking memorable events and world-class sports infrastructure — delivered with <span style="color:#FF6B2B;">integrity</span> and <span style="color:#FF6B2B;">consistency.</span>
+    </h2>
+  </div>
+</section>
+
+<section class="section section-light">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="eyebrow">Why Choose Us</span>
+      <h2 class="section-heading">What Makes Us Different</h2>
+    </div>
+    <div class="row g-4">
+      @for (item of whyChooseUs; track item.title) {
+        <div class="col-md-6 col-lg-4">
+          <div class="why-card">
+            <div class="wc-icon" [style.background]="item.bg">
+              <i class="bi {{ item.icon }}" [style.color]="item.color"></i>
+            </div>
+            <div class="wc-title">{{ item.title }}</div>
+            <div class="wc-desc">{{ item.description }}</div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container text-center" style="position:relative;z-index:2;">
+    <h2 class="mb-3">Ready to Work <span style="color:#FF6B2B;">With Us?</span></h2>
+    <p class="mb-4" style="color:#9CA3AF;">Free consultation — no strings attached.</p>
+    <a routerLink="/enquiry" class="btn-orange btn-lg">Send Enquiry <i class="bi bi-arrow-up-right"></i></a>
+  </div>
+</section>

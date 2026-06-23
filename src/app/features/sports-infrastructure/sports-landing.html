@@ -1,0 +1,74 @@
+<section class="page-hero-section">
+  <div class="container" style="position:relative;z-index:2;">
+    <span class="ph-eyebrow">Sports Infrastructure</span>
+    <h1>Equipment &amp; Construction Services</h1>
+    <p>FIFA-grade turfs, EPDM flooring, sports posts and poles — supply and installation across South India.</p>
+    <div class="d-flex gap-3 flex-wrap mt-4">
+      <a routerLink="/enquiry" class="btn-orange">Get a Quote <i class="bi bi-arrow-up-right"></i></a>
+      <a routerLink="/portfolio" class="btn-dark-outline">View Projects <i class="bi bi-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="eyebrow">All Categories</span>
+      <h2 class="section-heading">Choose a Product Category</h2>
+      <p class="section-sub mx-auto" style="text-align:center;">Click any product to view full details, variants, features, and request a quote.</p>
+    </div>
+    <div class="row g-4">
+      @for (product of products; track product.id) {
+        <div class="col-6 col-md-4 col-lg-3">
+          <a [routerLink]="['/sports', product.slug]" class="product-card">
+            <span class="pc-emoji">{{ product.emoji }}</span>
+            <div class="pc-title">{{ product.title }}</div>
+            <div class="pc-desc">{{ product.shortDescription }}</div>
+            <span class="pc-link">View details <i class="bi bi-arrow-right"></i></span>
+          </a>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section section-light">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-5">
+        <span class="eyebrow">Why Choose Us</span>
+        <h2 class="section-heading">Built for Performance. Delivered on Time.</h2>
+        <div class="d-flex flex-column gap-3 mt-4">
+          @for (item of whyPoints; track item) {
+            <div class="d-flex align-items-start gap-3">
+              <div style="width:32px;height:32px;background:rgba(255,107,43,0.1);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <i class="bi bi-check-lg" style="color:#FF6B2B;"></i>
+              </div>
+              <span style="color:#374151;font-weight:500;padding-top:4px;">{{ item }}</span>
+            </div>
+          }
+        </div>
+        <a routerLink="/enquiry" class="btn-orange mt-4 d-inline-flex">
+          Send Enquiry <i class="bi bi-arrow-up-right ms-1"></i>
+        </a>
+      </div>
+      <div class="col-lg-7">
+        <div class="img-ph rounded-3" style="height:360px;">
+          <i class="bi bi-image fs-1"></i><span>Sports facility photo</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container text-center" style="position:relative;z-index:2;">
+    <span class="eyebrow d-block mb-3">Get Started</span>
+    <h2 class="mb-3">Ready to Build Your <span style="color:#FF6B2B;">Sports Facility?</span></h2>
+    <p class="mb-4" style="color:#9CA3AF;">Free site visit and transparent quote within 48 hours.</p>
+    <div class="d-flex gap-3 justify-content-center flex-wrap">
+      <a routerLink="/enquiry" class="btn-orange btn-lg">Send Enquiry <i class="bi bi-arrow-up-right"></i></a>
+      <a routerLink="/portfolio" class="btn-dark-outline btn-lg">View Projects</a>
+    </div>
+  </div>
+</section>

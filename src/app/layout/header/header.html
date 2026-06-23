@@ -1,0 +1,121 @@
+<nav class="navbar navbar-expand-lg navbar-premium fixed-top">
+  <div class="container navbar-container">
+
+    <a class="brand-wrap" routerLink="/" (click)="closeMenu()">
+      <div class="brand-icon"><i class="bi bi-trophy-fill" style="color:#fff;font-size:1rem;"></i></div>
+      <span class="brand-name">EventCo</span>
+    </a>
+
+    <button class="navbar-toggler" type="button" (click)="toggleMenu()" aria-label="Toggle navigation">
+      <i class="bi fs-5" [class.bi-list]="!isMenuOpen" [class.bi-x-lg]="isMenuOpen" style="color:#9CA3AF;"></i>
+    </button>
+
+    <div class="collapse navbar-collapse" [class.show]="isMenuOpen">
+      <ul class="navbar-nav mx-auto align-items-lg-center gap-lg-1">
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/" routerLinkActive="active"
+             [routerLinkActiveOptions]="{exact:true}" (click)="closeMenu()">Home</a>
+        </li>
+
+        <!-- Events dropdown -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Events</a>
+          <ul class="dropdown-menu">
+            <li>
+              <a class="dropdown-item" routerLink="/events/corporate-events" (click)="closeMenu()">
+                <div class="di-icon"><i class="bi bi-briefcase" style="color:#FF6B2B;"></i></div>
+                <div class="di-text">
+                  <span class="di-label">Corporate Events</span>
+                  <span class="di-desc">Conferences, launches, award nights</span>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" routerLink="/events/school-events" (click)="closeMenu()">
+                <div class="di-icon"><i class="bi bi-mortarboard" style="color:#3B82F6;"></i></div>
+                <div class="di-text">
+                  <span class="di-label">School Events</span>
+                  <span class="di-desc">Annual days, sports days, cultural</span>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        <!-- Sports dropdown -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Sports Infrastructure</a>
+          <ul class="dropdown-menu" style="min-width:250px;">
+            <li>
+              <a class="dropdown-item" routerLink="/sports/artificial-turf" (click)="closeMenu()">
+                <div class="di-icon">🏟</div>
+                <div class="di-text"><span class="di-label">Artificial Turf</span><span class="di-desc">FIFA-grade synthetic grass</span></div>
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" routerLink="/sports/epdm-rubber-flooring" (click)="closeMenu()">
+                <div class="di-icon">🟢</div>
+                <div class="di-text"><span class="di-label">EPDM Rubber Flooring</span><span class="di-desc">Tracks, courts, play areas</span></div>
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" routerLink="/sports/basketball-post" (click)="closeMenu()">
+                <div class="di-icon">🏀</div>
+                <div class="di-text"><span class="di-label">Basketball Post</span><span class="di-desc">Fixed &amp; movable variants</span></div>
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" routerLink="/sports/badminton-poles" (click)="closeMenu()">
+                <div class="di-icon">🏸</div>
+                <div class="di-text"><span class="di-label">Badminton Poles</span><span class="di-desc">Fixed, movable, pickleball</span></div>
+              </a>
+            </li>
+            <li><hr class="dropdown-divider"></li>
+            <li>
+              <a class="dropdown-item" routerLink="/sports" (click)="closeMenu()">
+                <div class="di-icon"><i class="bi bi-grid" style="color:#FF6B2B;"></i></div>
+                <div class="di-text"><span class="di-label">View All Products</span><span class="di-desc">All 8 categories</span></div>
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        <!-- Products dropdown -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Products</a>
+          <ul class="dropdown-menu">
+            <li>
+              <a class="dropdown-item" routerLink="/products/school-uniforms" (click)="closeMenu()">
+                <div class="di-icon"><i class="bi bi-bag" style="color:#10B981;"></i></div>
+                <div class="di-text"><span class="di-label">School Uniforms</span><span class="di-desc">Bulk supply, custom branding</span></div>
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" routerLink="/products/sports-apparel" (click)="closeMenu()">
+                <div class="di-icon"><i class="bi bi-person-badge" style="color:#8B5CF6;"></i></div>
+                <div class="di-text"><span class="di-label">Sports Apparel</span><span class="di-desc">Kits, T-shirts, merchandise</span></div>
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/portfolio" routerLinkActive="active" (click)="closeMenu()">Portfolio</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/about" routerLinkActive="active" (click)="closeMenu()">About</a>
+        </li>
+      </ul>
+
+      <div class="d-flex align-items-center gap-3 mt-3 mt-lg-0">
+        <input type="search" class="navbar-search d-none d-xl-block"
+               placeholder="Search products..." aria-label="Search">
+        <a routerLink="/enquiry" class="btn-orange" (click)="closeMenu()">
+          Send Enquiry <i class="bi bi-arrow-up-right"></i>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</nav>

@@ -1,0 +1,10 @@
+<div class="card-elevated bg-white p-4 text-center h-100">
+  <div class="mx-auto mb-3 rounded-circle d-flex align-items-center justify-content-center"
+       style="width:60px;height:60px;background:rgba(26,158,111,0.08);">
+    <i class="bi {{ service.icon }} fs-3" style="color:#1a9e6f;"></i>
+  </div>
+  <h3 class="h6 fw-bold mb-2" style="color:#0d1f2e;">{{ service.title }}</h3>
+  <p class="small mb-3" style="color:#5a7184;">{{ service.shortDescription }}</p>
+  <a [routerLink]="['/events', service.slug]" class="fw-semibold text-decoration-none small"
+     style="color:#1a9e6f;">Learn more <i class="bi bi-arrow-right"></i></a>
+</div>

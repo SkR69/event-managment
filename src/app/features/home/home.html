@@ -1,0 +1,279 @@
+<!-- ═══════════════════════ HERO ═══════════════════════════════ -->
+<section class="hero-section">
+  <video autoplay muted loop playsinline>
+    <source src="assets/videos/hero.mp4" type="video/mp4">
+  </video>
+  <div class="container hero-content py-5">
+    <div class="row align-items-center min-vh-100 py-5">
+      <div class="col-lg-7 col-xl-6">
+        <div class="hero-badge">
+          <i class="bi bi-lightning-charge-fill"></i>
+          South India's Leading Sports &amp; Events Partner
+        </div>
+        <h1>
+          Events That <span>Inspire.</span><br>
+          Facilities That <span>Last.</span>
+        </h1>
+        <p class="hero-sub">
+          Corporate events, school programs, FIFA-grade artificial turfs, EPDM flooring
+          and sports equipment — all under one roof across Bengaluru and South India.
+        </p>
+        <div class="d-flex gap-3 flex-wrap">
+          <a routerLink="/enquiry" class="btn-orange btn-lg">
+            Send Enquiry <i class="bi bi-arrow-up-right"></i>
+          </a>
+          <a routerLink="/portfolio" class="btn-dark-outline btn-lg">
+            View Portfolio <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+        <div class="hero-trust">
+          <div class="trust-avatars">
+            <div class="t-avatar" style="background:#3B82F6;">RK</div>
+            <div class="t-avatar" style="background:#10B981;">VS</div>
+            <div class="t-avatar" style="background:#8B5CF6;">AM</div>
+            <div class="t-avatar" style="background:#F59E0B;">PS</div>
+          </div>
+          <div class="trust-text">
+            <strong>250+ events</strong> &amp; <strong>120+ projects</strong> delivered across India
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero cards — visible on lg+ -->
+      <div class="col-lg-5 col-xl-6 d-none d-lg-flex flex-column gap-3 ps-lg-4">
+        <div class="dark-card d-flex align-items-center gap-3">
+          <div style="width:44px;height:44px;background:rgba(255,107,43,0.12);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;">🏟</div>
+          <div>
+            <div style="color:#fff;font-weight:700;font-size:0.875rem;">Artificial Turf Installation</div>
+            <div style="color:#4B5563;font-size:0.75rem;">FIFA-grade · South India coverage</div>
+          </div>
+          <div style="margin-left:auto;background:#FF6B2B;color:#fff;font-size:0.7rem;font-weight:700;padding:3px 8px;border-radius:4px;">NEW</div>
+        </div>
+        <div class="dark-card d-flex align-items-center gap-3">
+          <div style="width:44px;height:44px;background:rgba(59,130,246,0.1);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;">💼</div>
+          <div>
+            <div style="color:#fff;font-weight:700;font-size:0.875rem;">Corporate Event Planning</div>
+            <div style="color:#4B5563;font-size:0.75rem;">End-to-end management</div>
+          </div>
+          <div style="margin-left:auto;color:#10B981;font-size:0.75rem;font-weight:600;">250+ done</div>
+        </div>
+        <div class="dark-card d-flex align-items-center gap-3">
+          <div style="width:44px;height:44px;background:rgba(16,185,129,0.1);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;">🎓</div>
+          <div>
+            <div style="color:#fff;font-weight:700;font-size:0.875rem;">School Annual Day</div>
+            <div style="color:#4B5563;font-size:0.75rem;">Full ceremony management</div>
+          </div>
+          <div style="margin-left:auto;color:#10B981;font-size:0.75rem;font-weight:600;">80+ schools</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ STATS ══════════════════════════════ -->
+<div class="stats-strip">
+  <div class="container">
+    <div class="row g-0">
+      @for (stat of stats; track stat.id; let i = $index) {
+        <div class="col-6 col-md-3 stat-item">
+          <app-stat-counter
+            [value]="stat.value"
+            [suffix]="stat.suffix"
+            [label]="stat.label"
+            [isOrange]="i === 0">
+          </app-stat-counter>
+        </div>
+      }
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ SPORTS PRODUCTS ════════════════════ -->
+<section class="section section-light">
+  <div class="container">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-end mb-5 gap-3">
+      <div>
+        <span class="eyebrow">Sports Infrastructure</span>
+        <h2 class="section-heading mb-1">Equipment &amp; Construction Services</h2>
+        <p class="section-sub mb-0">Click any category to explore full details, variants and request a quote.</p>
+      </div>
+      <a routerLink="/sports" class="btn-orange flex-shrink-0">
+        All Products <i class="bi bi-arrow-right"></i>
+      </a>
+    </div>
+
+    <div class="row g-3 g-md-4">
+      @for (product of sportProducts; track product.id) {
+        <div class="col-6 col-md-4 col-lg-3">
+          <a [routerLink]="['/sports', product.slug]" class="product-card">
+            <span class="pc-emoji">{{ product.emoji }}</span>
+            <div class="pc-title">{{ product.title }}</div>
+            <div class="pc-desc">{{ product.shortDescription }}</div>
+            <span class="pc-link">View details <i class="bi bi-arrow-right"></i></span>
+          </a>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ EVENTS ═════════════════════════════ -->
+<section class="section section-dark">
+  <div class="container">
+    <div class="row g-4 g-xl-5 align-items-center">
+
+      <div class="col-lg-5">
+        <span class="eyebrow eyebrow-blue">Events</span>
+        <h2 class="section-heading section-heading-dm">
+          Corporate &amp; School Events
+        </h2>
+        <p class="section-sub section-sub-dm mb-4">
+          From intimate school annual days to large-scale corporate conferences — we handle every detail so you can focus on what matters.
+        </p>
+        <a routerLink="/enquiry" class="btn-orange">
+          Plan Your Event <i class="bi bi-arrow-up-right"></i>
+        </a>
+      </div>
+
+      <div class="col-lg-7">
+        <div class="row g-3">
+          @for (svc of eventServices; track svc.id) {
+            <div class="col-12 col-sm-6">
+              <a [routerLink]="['/events', svc.slug]" class="event-card" style="background:#1C2333;border-color:#2D3748;">
+                <div class="ev-icon" [style.background]="svc.iconBg">
+                  <i class="bi {{ svc.icon }}" [style.color]="svc.iconColor"></i>
+                </div>
+                <div class="ev-body">
+                  <div class="ev-title" style="color:#F9FAFB;">{{ svc.title }}</div>
+                  <div class="ev-desc" style="color:#6B7280;">{{ svc.shortDescription }}</div>
+                  <div class="ev-tags">
+                    @for (tag of svc.tags; track tag) {
+                      <span class="ev-tag" style="background:#111827;color:#6B7280;">{{ tag }}</span>
+                    }
+                  </div>
+                </div>
+                <div class="ev-arrow" style="color:#4B5563;">→</div>
+              </a>
+            </div>
+          }
+
+          <!-- Enquiry mini-card -->
+          <div class="col-12 col-sm-6">
+            <div class="enquiry-card">
+              <div>
+                <div class="eq-eyebrow">Free Consultation</div>
+                <div class="eq-title">Ready to Plan Your Next Event?</div>
+                <div class="eq-check">Free site visit &amp; quote</div>
+                <div class="eq-check">Response within 24 hours</div>
+              </div>
+              <a routerLink="/enquiry" class="btn-white mt-3 d-inline-flex">
+                Send Enquiry <i class="bi bi-arrow-up-right ms-1"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ CLIENTS ════════════════════════════ -->
+<div class="py-4" style="background:#111827;border-top:1px solid #1F2D45;border-bottom:1px solid #1F2D45;">
+  <div class="container">
+    <p class="text-center mb-3" style="color:#4B5563;font-size:0.72rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;">
+      Trusted by leading organizations across South India
+    </p>
+    <div class="d-flex flex-wrap gap-2 justify-content-center">
+      @for (logo of clientLogos; track logo.id) {
+        <div class="logo-chip" title="{{ logo.name }}">
+          <i class="bi bi-building me-1"></i>{{ logo.name }}
+        </div>
+      }
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ FEATURED PROJECTS ══════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-end mb-5 gap-3">
+      <div>
+        <span class="eyebrow">Portfolio</span>
+        <h2 class="section-heading mb-1">Featured Projects</h2>
+        <p class="section-sub mb-0">A glimpse into events, infrastructure, and apparel we've delivered.</p>
+      </div>
+      <a routerLink="/portfolio" class="btn-light-outline flex-shrink-0">
+        View All <i class="bi bi-arrow-right"></i>
+      </a>
+    </div>
+    <div class="row g-4">
+      @for (p of featuredProjects; track p.id) {
+        <div class="col-md-6 col-lg-4">
+          <div class="project-card">
+            <div class="project-thumb img-ph">
+              <i class="bi bi-image"></i>
+              <span>{{ p.name }}</span>
+            </div>
+            <div class="project-body">
+              <span class="project-cat">{{ p.category }}</span>
+              <div class="project-name">{{ p.name }}</div>
+              <div class="project-meta">{{ p.client }} · {{ p.location }} · {{ p.year }}</div>
+              <div class="project-desc">{{ p.description }}</div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ TESTIMONIALS ═══════════════════════ -->
+<section class="section section-light">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="eyebrow">Testimonials</span>
+      <h2 class="section-heading">What Our Clients Say</h2>
+      <p class="section-sub mx-auto text-center">Feedback from schools and organizations we've had the privilege to serve.</p>
+    </div>
+    <div class="row g-4">
+      @for (t of testimonials; track t.id; let i = $index) {
+        <div class="col-md-4">
+          <div class="testi-card">
+            <div class="testi-stars">★★★★★</div>
+            <div class="testi-quote">"{{ t.message }}"</div>
+            <div class="testi-divider"></div>
+            <div class="d-flex align-items-center gap-3">
+              <div class="testi-avatar" [style.background]="avatarColors[i % avatarColors.length]">
+                {{ t.name.charAt(0) }}
+              </div>
+              <div>
+                <div class="testi-name">{{ t.name }}</div>
+                <div class="testi-role">{{ t.role }}, {{ t.organization }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ CTA ════════════════════════════════ -->
+<section class="cta-section">
+  <div class="container text-center" style="position:relative;z-index:2;">
+    <span class="eyebrow d-block mb-3">Get Started Today</span>
+    <h2 class="mb-3">Ready to Build Something <span style="color:#FF6B2B;">Remarkable?</span></h2>
+    <p class="section-sub-dm mx-auto mb-4" style="max-width:480px;">
+      Free consultation, site visit within 48 hours, and a transparent quote. No obligation.
+    </p>
+    <div class="d-flex gap-3 justify-content-center flex-wrap">
+      <a routerLink="/enquiry" class="btn-orange btn-lg">
+        Send Enquiry <i class="bi bi-arrow-up-right"></i>
+      </a>
+      <a routerLink="/portfolio" class="btn-dark-outline btn-lg">
+        View Portfolio <i class="bi bi-arrow-right"></i>
+      </a>
+    </div>
+  </div>
+</section>

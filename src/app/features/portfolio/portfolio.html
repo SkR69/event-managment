@@ -1,0 +1,53 @@
+<section class="page-hero-section">
+  <div class="container" style="position:relative;z-index:2;">
+    <span class="ph-eyebrow">Our Work</span>
+    <h1>Portfolio</h1>
+    <p>Events, sports infrastructure, and apparel projects delivered across South India.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="d-flex gap-2 flex-wrap justify-content-center mb-5">
+      @for (f of filters; track f.value) {
+        <button type="button" class="btn"
+          [style.background]="activeFilter === f.value ? '#FF6B2B' : 'transparent'"
+          [style.color]="activeFilter === f.value ? '#fff' : '#6B7280'"
+          [style.border]="activeFilter === f.value ? '1.5px solid #FF6B2B' : '1.5px solid #E5E7EB'"
+          style="border-radius:8px;font-weight:600;font-size:0.85rem;padding:8px 18px;transition:all 0.2s;"
+          (click)="setFilter(f.value)">
+          {{ f.label }}
+        </button>
+      }
+    </div>
+
+    <div class="row g-4">
+      @for (p of filteredProjects; track p.id) {
+        <div class="col-md-6 col-lg-4">
+          <div class="project-card">
+            <div class="project-thumb img-ph">
+              <i class="bi bi-image fs-2"></i><span>{{ p.name }}</span>
+            </div>
+            <div class="project-body">
+              <span class="project-cat">{{ p.category }}</span>
+              <div class="project-name">{{ p.name }}</div>
+              <div class="project-meta">{{ p.client }} · {{ p.location }} · {{ p.year }}</div>
+              <div class="project-desc">{{ p.description }}</div>
+            </div>
+          </div>
+        </div>
+      }
+      @if (filteredProjects.length === 0) {
+        <div class="col-12 text-center py-5" style="color:#9CA3AF;">No projects in this category yet.</div>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container text-center" style="position:relative;z-index:2;">
+    <h2 class="mb-3">Want to Be Our Next <span style="color:#FF6B2B;">Success Story?</span></h2>
+    <p class="mb-4" style="color:#9CA3AF;">Free consultation — let's plan your project today.</p>
+    <a routerLink="/enquiry" class="btn-orange btn-lg">Send Enquiry <i class="bi bi-arrow-up-right"></i></a>
+  </div>
+</section>
